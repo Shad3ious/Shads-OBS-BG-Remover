@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: everything loads from this site only. No inline script or style. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark light">
+  <title>Shad's Background Remover - Shad3ious</title>
+  <meta name="description" content="A free OBS Studio filter that removes your webcam background live on your own GPU. No green screen needed.">
+  <meta property="og:title" content="Shad's Background Remover">
+  <meta property="og:description" content="A free OBS Studio filter that removes your webcam background live. No green screen needed.">
+  <meta property="og:type" content="website">
+  <script src="assets/site.js?v=1"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="https://shad3ious.github.io/#/"><span class="dot" aria-hidden="true"></span>shad3ious</a>
+    <nav class="switch" aria-label="Sections">
+      <a href="https://shad3ious.github.io/#/">Guides</a>
+      <a href="https://shad3ious.github.io/#/software" aria-current="true">Software</a>
+    </nav>
+    <button class="theme" id="theme" type="button" hidden><span class="theme-dot" aria-hidden="true"></span><span id="theme-label">Dark</span></button>
+  </header>
+
+  <main id="main">
+    <a class="back" href="https://shad3ious.github.io/#/software"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>All software</a>
+
+    <h1>Shad's Background Remover</h1>
+    <p class="lead">Removes your webcam background live in OBS Studio. No green screen needed.</p>
+
+    <div class="actions">
+      <a class="btn main" href="https://github.com/Shad3ious/Shads-OBS-BG-Remover/releases/latest">Download</a>
+      <a class="btn" href="https://github.com/Shad3ious/Shads-OBS-BG-Remover">View source</a>
+    </div>
+    <p class="note">Download opens the latest release on GitHub. Get the file that ends in Setup.exe.</p>
+
+    <!-- SCREENSHOT: save a picture as docs/assets/screenshot.png, then delete this
+         line and the closing one below to show it.
+    <img class="shot" src="assets/screenshot.png" alt="Before and after: a webcam background removed in OBS Studio">
+    -->
+
+    <div class="cols">
+      <div class="body">
+        <h2>What it does</h2>
+        <p>It adds a filter called BG Removal to OBS. Put it on your camera and it keeps you and cuts out the room behind you, so your game, a scene or any picture can sit there instead.</p>
+        <p>An AI model runs on your own graphics card to find you in each frame. It is built for 1080p at 60 fps, and takes about 7 ms per frame on an RTX 5080.</p>
+
+        <h2>Set it up</h2>
+        <ol>
+          <li>Close OBS and run the installer. It looks for your OBS folder and lets you change it if it guessed wrong.</li>
+          <li>Open OBS, right-click your camera and choose <strong>Filters</strong>.</li>
+          <li>Under Effect Filters, press <strong>+</strong> and pick <strong>BG Removal</strong>.</li>
+          <li>Set <strong>Responsiveness</strong> to 0.3 if the cutout lags behind you when you move.</li>
+        </ol>
+
+        <h2>Settings</h2>
+        <p>These are good starting points. Only Responsiveness is different from the default.</p>
+        <table>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Start at</th><th scope="col">What it changes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inference Scale</th><td>0.25</td><td>Higher gives sharper edges but runs slower</td></tr>
+            <tr><th scope="row">Responsiveness</th><td>0.3</td><td>Higher keeps up with fast movement but flickers more</td></tr>
+            <tr><th scope="row">Alpha Threshold</th><td>0.15</td><td>Raise it if faint bits of the room show through</td></tr>
+            <tr><th scope="row">Edge Feather</th><td>0.05</td><td>Softens the cut edge</td></tr>
+            <tr><th scope="row">Mask Erosion</th><td>1</td><td>Trims the bright halo around you</td></tr>
+            <tr><th scope="row">Edge Blur</th><td>1</td><td>Smooths jagged edges</td></tr>
+            <tr><th scope="row">Temporal Smoothing</th><td>0.05</td><td>Reduces flicker but adds lag</td></tr>
+          </tbody>
+        </table>
+
+        <h2>If it runs slowly</h2>
+        <p>Set Inference Scale back to 0.25. Frame times can jump sharply above that.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Works with</dt><dd>OBS Studio 30 or newer, 64-bit</dd></div>
+        <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+        <div><dt>Graphics card</dt><dd>DirectX 12: GTX 1060, RX 580 or Intel Arc and up</dd></div>
+        <div><dt>Version</dt><dd>1.0.0</dd></div>
+        <div><dt>Price</dt><dd>Free</dd></div>
+        <div><dt>Need help?</dt><dd><a href="https://github.com/Shad3ious/Shads-OBS-BG-Remover/issues">Report a problem</a><br><a href="https://discord.gg/NSTVJFrGZZ">Ask on Discord</a></dd></div>
+      </dl>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>(c) 2026 Shad3ious - <a href="https://github.com/Shad3ious/Shads-OBS-BG-Remover/blob/main/LICENSE">License</a></p>
+    <p>A third-party plugin. Not made or endorsed by the OBS Project. Uses <a href="https://github.com/PeterL1n/RobustVideoMatting">Robust Video Matting</a> by Peter Lin.</p>
+  </footer>
+</body>
+</html>
