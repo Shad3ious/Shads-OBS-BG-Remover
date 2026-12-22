@@ -2,6 +2,8 @@
 
 Real-time AI background removal plugin for OBS Studio. No green screen required. Uses [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) for the AI model and runs on your GPU through DirectML.
 
+**Live site:** [Shads-OBS-BG-Remover](https://github.com/Shad3ious/Shads-OBS-BG-Remover)
+
 ## Features
 
 - Background removal at 1080p 60fps
